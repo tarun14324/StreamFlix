@@ -58,32 +58,32 @@ dependencies {
 
 
     // Navigation
-    implementation("androidx.navigation:navigation-compose:2.9.7")
+    implementation(libs.androidx.navigation.compose)
 
     // Shimmer
-    implementation("com.google.accompanist:accompanist-placeholder-material:0.36.0")
+    implementation(libs.accompanist.placeholder.material)
 
     // Hilt
-    implementation("com.google.dagger:hilt-android:2.59.2")
+    implementation(libs.hilt.android)
     //ksp("com.google.dagger:hilt-compiler:2.59.2")
 
     // Retrofit
-    implementation("com.squareup.retrofit2:retrofit:3.0.0")
+    implementation(libs.retrofit)
 
     // OkHttp
-    implementation("com.squareup.okhttp3:logging-interceptor:5.0.0")
+    implementation(libs.logging.interceptor)
 
     // Paging
-    implementation("androidx.paging:paging-runtime:3.4.1")
-    implementation("androidx.paging:paging-compose:3.4.1")
+    implementation(libs.androidx.paging.runtime)
+    implementation(libs.androidx.paging.compose)
 
     // Exoplayer
-    implementation("androidx.media3:media3-exoplayer:1.9.2")
+    implementation(libs.androidx.media3.exoplayer)
 
     // Coil (image loading)
-    implementation("io.coil-kt:coil-compose:2.7.0")
+    implementation(libs.coil.compose)
 
     // Coroutines
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
+    implementation(libs.kotlinx.coroutines.android)
 
 }
