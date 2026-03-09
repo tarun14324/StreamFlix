@@ -56,4 +56,34 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
+
+    // Navigation
+    implementation("androidx.navigation:navigation-compose:2.9.7")
+
+    // Shimmer
+    implementation("com.google.accompanist:accompanist-placeholder-material:0.36.0")
+
+    // Hilt
+    implementation("com.google.dagger:hilt-android:2.59.2")
+    //ksp("com.google.dagger:hilt-compiler:2.59.2")
+
+    // Retrofit
+    implementation("com.squareup.retrofit2:retrofit:3.0.0")
+
+    // OkHttp
+    implementation("com.squareup.okhttp3:logging-interceptor:5.0.0")
+
+    // Paging
+    implementation("androidx.paging:paging-runtime:3.4.1")
+    implementation("androidx.paging:paging-compose:3.4.1")
+
+    // Exoplayer
+    implementation("androidx.media3:media3-exoplayer:1.9.2")
+
+    // Coil (image loading)
+    implementation("io.coil-kt:coil-compose:2.7.0")
+
+    // Coroutines
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
+
 }
