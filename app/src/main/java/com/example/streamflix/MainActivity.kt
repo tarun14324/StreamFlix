@@ -7,41 +7,56 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.example.streamflix.ui.theme.StreamFlixTheme
+import com.example.streamflix.presentation.model.Movie
+import com.example.streamflix.presentation.ui.screen.StreamFlixHomeScreen
+import com.example.streamflix.video.presentation.ui.theme.StreamFlixTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
+            val sampleMovies = listOf(
+                Movie(
+                    id = 1,
+                    title = "Space Odyssey",
+                    posterUrl = "https://picsum.photos/300/450",
+                    bannerUrl = "https://picsum.photos/1200/600"
+                ),
+                Movie(
+                    id = 2,
+                    title = "Cyber City",
+                    posterUrl = "https://picsum.photos/301/450",
+                    bannerUrl = "https://picsum.photos/1201/600"
+                ),
+                Movie(
+                    id = 3,
+                    title = "Space Odyssey",
+                    posterUrl = "https://picsum.photos/300/450",
+                    bannerUrl = "https://picsum.photos/1200/600"
+                ),
+                Movie(
+                    id = 4,
+                    title = "Cyber City",
+                    posterUrl = "https://picsum.photos/301/450",
+                    bannerUrl = "https://picsum.photos/1201/600"
+                )
+            )
+
+            val movies = mapOf(
+                "Featured" to sampleMovies,
+                "Trending" to sampleMovies,
+                "Popular" to sampleMovies
+            )
+
             StreamFlixTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                    StreamFlixHomeScreen(modifier = Modifier.padding(innerPadding),
+                        moviesByCategory =movies){}
                 }
             }
         }
     }
 }
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    StreamFlixTheme {
-        Greeting("Android")
-    }
-}

@@ -1,4 +1,4 @@
-package com.example.streamflix.ui.theme
+package com.example.streamflix.video.presentation.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

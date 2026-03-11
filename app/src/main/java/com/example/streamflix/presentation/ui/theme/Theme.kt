@@ -1,6 +1,5 @@
-package com.example.streamflix.ui.theme
+package com.example.streamflix.video.presentation.ui.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
