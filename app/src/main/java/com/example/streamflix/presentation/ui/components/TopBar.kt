@@ -1,6 +1,8 @@
 package com.example.streamflix.presentation.ui.components
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,50 +13,81 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.example.streamflix.presentation.ui.theme.Dimens.fontSize1
+import com.example.streamflix.presentation.ui.theme.Dimens.fontSize26
+import com.example.streamflix.presentation.ui.theme.Dimens.size12
+import com.example.streamflix.presentation.ui.theme.Dimens.size16
+import com.example.streamflix.presentation.ui.theme.Dimens.size26
+import com.example.streamflix.presentation.ui.theme.Dimens.size6
 
 @Composable
-fun TopBar() {
+fun TopBar(
+    onSearchClick: () -> Unit = {},
+    onProfileClick: () -> Unit = {}
+) {
 
-    Row(
+    Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
+            .background(
+                Brush.verticalGradient(
+                    listOf(
+                        Color.Black.copy(alpha = 0.9f),
+                        Color.Transparent
+                    )
+                )
+            )
+            .padding(horizontal = size16, vertical = size12)
     ) {
 
-        Text(
-            text = "StreamFlix",
-            color = Color.Red,
-            fontSize = 26.sp,
-            fontWeight = FontWeight.Bold
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
 
-        Row {
-
-            Icon(
-                Icons.Default.Search,
-                contentDescription = "Search",
-                tint = Color.White,
-                modifier = Modifier.size(26.dp)
+            Text(
+                text = "StreamFlix",
+                color = Color.Red,
+                fontSize = fontSize26,
+                fontWeight = FontWeight.ExtraBold,
+                letterSpacing = fontSize1
             )
 
-            Spacer(modifier = Modifier.width(18.dp))
+            Row(
+                verticalAlignment = Alignment.CenterVertically
+            ) {
 
-            Icon(
-                Icons.Default.Person,
-                contentDescription = "Profile",
-                tint = Color.White,
-                modifier = Modifier.size(26.dp)
-            )
+                IconButton(onClick = onSearchClick) {
+
+                    Icon(
+                        imageVector = Icons.Default.Search,
+                        contentDescription = "Search",
+                        tint = Color.White,
+                        modifier = Modifier.size(size26)
+                    )
+                }
+
+                Spacer(modifier = Modifier.width(size6))
+
+                IconButton(onClick = onProfileClick) {
+
+                    Icon(
+                        imageVector = Icons.Default.Person,
+                        contentDescription = "Profile",
+                        tint = Color.White,
+                        modifier = Modifier.size(size26)
+                    )
+                }
+            }
         }
     }
 }

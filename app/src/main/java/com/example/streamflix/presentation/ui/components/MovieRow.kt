@@ -13,9 +13,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import com.example.streamflix.presentation.model.Movie
+import com.example.streamflix.presentation.ui.theme.Dimens.fontSize20
 import com.example.streamflix.presentation.ui.theme.Dimens.size16
-import com.example.streamflix.presentation.ui.theme.Dimens.textSize18
+import com.example.streamflix.presentation.ui.theme.Dimens.size20
+import com.example.streamflix.presentation.ui.theme.Dimens.size8
 
 @Composable
 fun MovieRow(
@@ -26,7 +29,7 @@ fun MovieRow(
 
     AnimatedVisibility(
         visible = true,
-        enter = fadeIn(animationSpec = tween(600)) + slideInVertically()
+        enter = fadeIn(tween(500)) + slideInVertically { it / 2 }
     ) {
 
         Column {
@@ -34,14 +37,26 @@ fun MovieRow(
             Text(
                 text = title,
                 color = Color.White,
-                fontSize = textSize18,
-                modifier = Modifier.padding(start = size16, top = size16)
+                fontSize = fontSize20,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(
+                    start = size16,
+                    top = size20,
+                    bottom = size8
+                )
             )
 
-            LazyRow(contentPadding = PaddingValues(size16)) {
+            LazyRow(
+                contentPadding = PaddingValues(size16)
+            ) {
 
-                items(movies, key = { it.id }) {
+                items(
+                    items = movies,
+                    key = { it.id }
+                ) {
+
                     MoviePoster(it, onMovieClick)
+
                 }
             }
         }
