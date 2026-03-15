@@ -2,6 +2,7 @@ package com.example.streamflix.presentation.ui.screen.home
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -10,12 +11,11 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import com.example.streamflix.presentation.model.Movie
-import com.example.streamflix.presentation.ui.components.FeaturedBanner
+import androidx.compose.ui.unit.dp
+import com.example.streamflix.data.model.Movie
 import com.example.streamflix.presentation.ui.components.MovieRow
 import com.example.streamflix.presentation.ui.components.TopBar
 import com.example.streamflix.presentation.ui.theme.Dimens.size80
-
 
 @Composable
 fun HomeScreen(
@@ -26,6 +26,10 @@ fun HomeScreen(
 
     val listState = rememberLazyListState()
 
+    val bannerMovies = moviesByCategory["Featured"] ?: emptyList()
+
+    val topPadding = if (bannerMovies.isEmpty()) size80 else 0.dp
+
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -33,34 +37,25 @@ fun HomeScreen(
     ) {
 
         LazyColumn(
-            state = listState
+            state = listState,
+            contentPadding = PaddingValues(top = topPadding)
         ) {
-
             item {
-
-                moviesByCategory["Featured"]?.getOrNull(2)?.let {
-
-                    FeaturedBanner(
-                        movie = it,
-                        listState = listState,
-                        onMovieClick = onMovieClick
-                    )
-
-                }
+                FeaturedBannerCarousel(
+                    movies = bannerMovies,
+                    onMovieClick = {}
+                )
             }
-
             moviesByCategory.forEach { (category, movies) ->
 
                 if (category != "Featured") {
 
                     item {
-
                         MovieRow(
                             title = category,
                             movies = movies,
                             onMovieClick = onMovieClick
                         )
-
                     }
                 }
             }
@@ -69,13 +64,9 @@ fun HomeScreen(
                 Spacer(modifier = Modifier.height(size80))
             }
         }
-
-        // Overlay TopBar
         TopBar(
             onSearchClick = {},
             onProfileClick = {}
         )
     }
 }
-
-

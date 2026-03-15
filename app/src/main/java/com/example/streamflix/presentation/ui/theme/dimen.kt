@@ -20,6 +20,7 @@ object Dimens {
     val size32 = 32.dp
     val size36 = 36.dp
     val size40 = 40.dp
+    val size50 = 50.dp
     val size52 = 52.dp
     val size56 = 56.dp
     val size60 = 60.dp

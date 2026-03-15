@@ -2,6 +2,7 @@ package com.example.streamflix.presentation.ui.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -9,8 +10,9 @@ import com.example.streamflix.presentation.ui.screen.home.HomeScreen
 import com.example.streamflix.presentation.ui.screen.profile.AddProfileScreen
 import com.example.streamflix.presentation.ui.screen.profile.ProfileSelectionScreen
 import com.example.streamflix.presentation.ui.screen.splash.SplashScreen
-import com.example.streamflix.utils.Demo.movies
+import com.example.streamflix.presentation.viewmodel.HomeScreenViewModel
 import com.example.streamflix.utils.Demo.profiles
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun NavGraph(modifier: Modifier) {
@@ -67,16 +69,15 @@ fun NavGraph(modifier: Modifier) {
 
             // Home
             composable(Screen.Home.route) {
-
+                val viewModel : HomeScreenViewModel = koinViewModel()
+                val list = viewModel.uiState.collectAsStateWithLifecycle()
                 HomeScreen(
                     modifier = modifier,
-                    moviesByCategory = movies,
+                    moviesByCategory = list.value,
                     onMovieClick = { movie ->
-
                         navController.navigate(
                             Screen.MovieDetails.createRoute(movie.id)
                         )
-
                     }
                 )
             }
@@ -90,7 +91,7 @@ fun NavGraph(modifier: Modifier) {
                         ?.toIntOrNull()
 
                 movieId?.let {
-                   // MovieDetailsScreen(movieId = it)
+
                 }
             }
         }

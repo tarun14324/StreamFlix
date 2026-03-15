@@ -1,17 +1,11 @@
 package com.example.streamflix.domain.repository
 
-import com.example.streamflix.domain.model.Video
+import com.example.streamflix.data.model.Movie
+import com.example.streamflix.presentation.model.VideoItem
 
-/**
- * Interface defining the contract for the Video feature's repository.
- */
 interface VideoRepository {
+    // suspend fun getVideoDetails(): VideoItem
 
-    /**
-     * Retrieves data for the Video feature.
-     *
-     * @return A Result object containing the Video domain model on success,
-     * or an exception on failure.
-     */
-    suspend fun getVideoData(): Result<com.example.streamflix.domain.model.Video>
+    suspend fun getPopularMovies(): List<Movie>
+    suspend fun getTopRatedMovies(): List<Movie>
 }

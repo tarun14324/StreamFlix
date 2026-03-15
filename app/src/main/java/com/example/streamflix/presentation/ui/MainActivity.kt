@@ -1,4 +1,4 @@
-package com.example.streamflix
+package com.example.streamflix.presentation.ui
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -17,8 +17,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             StreamFlixTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    NavGraph(modifier = Modifier.padding(innerPadding))
+                Scaffold(modifier = Modifier.Companion.fillMaxSize()) { innerPadding ->
+                    NavGraph(modifier = Modifier.Companion.padding(innerPadding))
                 }
             }
         }

@@ -1,6 +1,8 @@
 package com.example.streamflix
 
 import android.app.Application
+import com.example.streamflix.di.modules.networkModule
+import com.example.streamflix.di.modules.playerModule
 import com.example.streamflix.di.modules.useCaseModule
 import com.example.streamflix.di.modules.viewModelModule
 import com.example.streamflix.di.modules.repositoryModule
@@ -14,10 +16,15 @@ class StreamFlixApp : Application() {
 
         startKoin {
             androidContext(this@StreamFlixApp)
-            modules(repositoryModule,
-                useCaseModule,
-                viewModelModule
-            )
+            modules(appModules)
         }
     }
+
+    private val appModules = listOf(
+        networkModule,
+        repositoryModule,
+        useCaseModule,
+        viewModelModule,
+        playerModule
+    )
 }

@@ -14,7 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import com.example.streamflix.presentation.model.Movie
+import com.example.streamflix.data.model.Movie
 import com.example.streamflix.presentation.ui.theme.Dimens.fontSize20
 import com.example.streamflix.presentation.ui.theme.Dimens.size16
 import com.example.streamflix.presentation.ui.theme.Dimens.size20
