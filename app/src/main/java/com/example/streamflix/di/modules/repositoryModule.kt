@@ -1,6 +1,8 @@
 package com.example.streamflix.di.modules
 
+import com.example.streamflix.data.repository.UserPreferencesRepositoryImpl
 import com.example.streamflix.data.repository.VideoRepositoryImpl
+import com.example.streamflix.domain.repository.UserPreferencesRepository
 import com.example.streamflix.domain.repository.VideoRepository
 import org.koin.dsl.module
 
@@ -10,4 +12,5 @@ import org.koin.dsl.module
 val repositoryModule = module {
 
     factory<VideoRepository> { VideoRepositoryImpl(get()) }
+    factory<UserPreferencesRepository> { UserPreferencesRepositoryImpl(get()) }
 }

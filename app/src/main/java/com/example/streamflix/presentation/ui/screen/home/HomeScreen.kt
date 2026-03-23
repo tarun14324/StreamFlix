@@ -13,9 +13,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.example.streamflix.data.model.Movie
+import com.example.streamflix.data.model.StreamCarouselData
+import com.example.streamflix.presentation.ui.components.CarouselScreen
 import com.example.streamflix.presentation.ui.components.MovieRow
 import com.example.streamflix.presentation.ui.components.TopBar
 import com.example.streamflix.presentation.ui.theme.Dimens.size80
+import com.example.streamflix.utils.Demo.toCarouselData
 
 @Composable
 fun HomeScreen(
@@ -44,6 +47,18 @@ fun HomeScreen(
                 FeaturedBannerCarousel(
                     movies = bannerMovies,
                     onMovieClick = {}
+                )
+            }
+
+            item {
+                val carouselData = bannerMovies.take(6).mapIndexed { index, movie ->
+                    movie.toCarouselData(isFavorite = index == 2)
+                }
+                CarouselScreen(
+                    carouselList = carouselData,
+                    onFocusCarousel = {
+                        //
+                    }
                 )
             }
             moviesByCategory.forEach { (category, movies) ->

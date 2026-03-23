@@ -1,5 +1,6 @@
 package com.example.streamflix.di.modules
 
+import com.example.streamflix.domain.usecase.GetFavoriteMovieUseCase
 import com.example.streamflix.domain.usecase.GetVideoDataUseCase
 import org.koin.dsl.module
 
@@ -8,4 +9,5 @@ import org.koin.dsl.module
  */
 val useCaseModule = module {
     factory { GetVideoDataUseCase(get()) }
+    factory { GetFavoriteMovieUseCase(get()) }
 }

@@ -6,6 +6,8 @@ import androidx.compose.ui.unit.sp
 object Dimens {
 
     // DP
+    val size0 = 0.dp
+    val size1 = 1.dp
     val size2 = 2.dp
     val size4 = 4.dp
     val size6 = 6.dp
@@ -20,16 +22,21 @@ object Dimens {
     val size32 = 32.dp
     val size36 = 36.dp
     val size40 = 40.dp
+    val size42 = 42.dp
     val size50 = 50.dp
     val size52 = 52.dp
     val size56 = 56.dp
     val size60 = 60.dp
     val size80 = 80.dp
     val size110 = 110.dp
+    val size112 = 112.dp
     val size120 = 120.dp
     val size140 = 140.dp
+    val size156 = 156.dp
+    val size160 = 160.dp
     val size200 = 200.dp
     val size210 = 210.dp
+    val size224 = 224.dp
     val size420 = 420.dp
 
     // SP
